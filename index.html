@@ -1,0 +1,2272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#EAF4FF">
+<title>Brototype | Christmas Student Portal</title>
+
+<style>
+
+/* ==========================================
+   1. ROOT & RESET
+========================================== */
+
+:root {
+    --midnight: #0B1D3A;
+    --frost: #EAF4FF;
+    --gold: #E0A526;
+    --berry: #9B1B4B;
+    --berry-dark: #72132F;
+    --white: #FFFFFF;
+    --muted: #7E8999;
+    --border: #D3DDE8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--midnight);
+    background: var(--frost);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* ==========================================
+   2. MAIN PAGE LAYOUT
+========================================== */
+
+.page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 50% 50%;
+
+    position: relative;
+}
+
+/* ==========================================
+   3. CHRISTMAS SHOWCASE PANEL
+========================================== */
+
+.christmas-section {
+    min-height: 100vh;
+    padding: 28px;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.christmas-card {
+    width: 100%;
+    min-height: calc(100vh - 56px);
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 27px;
+
+    background:
+        radial-gradient(
+            circle at 18% 25%,
+            rgba(205, 36, 88, .65),
+            transparent 42%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(153, 23, 72, .7),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #10213D 0%,
+            #241936 48%,
+            #941B4B 100%
+        );
+
+    box-shadow: 0 14px 45px rgba(11, 29, 58, .12);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background decorative glow */
+
+.christmas-card::before {
+    content: "";
+    position: absolute;
+
+    width: 440px;
+    height: 440px;
+
+    top: -200px;
+    right: -170px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+}
+
+.christmas-card::after {
+    content: "";
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    bottom: -220px;
+    left: -150px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+/* ==========================================
+   4. CHRISTMAS HEADER
+========================================== */
+
+.christmas-header {
+    width: 100%;
+    padding: 34px 40px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+}
+
+.brand-highlight {
+    color: var(--white);
+}
+
+.brand-subtitle {
+    display: block;
+    margin-top: 4px;
+
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 1.4px;
+
+    color: rgba(255,255,255,.8);
+}
+
+.header-label {
+    padding: 9px 15px;
+
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 30px;
+
+    color: #F9D9A0;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   5. MAIN SHOWCASE CONTENT
+========================================== */
+
+.showcase-content {
+    flex: 1;
+    min-height: 0;
+
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px 30px 15px;
+}
+
+/* Heading */
+
+.showcase-heading {
+    text-align: center;
+    position: relative;
+    z-index: 8;
+}
+
+.showcase-eyebrow {
+    display: block;
+
+    color: #F5C36C;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.showcase-heading h1 {
+    color: white;
+    font-size: clamp(32px, 3.5vw, 53px);
+    line-height: 1;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+}
+
+.showcase-heading h1 span {
+    color: #F3C46F;
+}
+
+.showcase-heading p {
+    margin-top: 13px;
+    color: rgba(255,255,255,.76);
+    font-size: 12px;
+    letter-spacing: 0px;
+}
+
+/* ==========================================
+   6. SHOWCASE ILLUSTRATION AREA
+========================================== */
+
+.illustration-area {
+    width: 100%;
+    flex: 1;
+    min-height: 310px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+/* Decorative stars */
+
+.decor-star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 20px;
+    text-shadow: 0 0 12px rgba(224,165,38,.8);
+}
+
+.star-1 {
+    top: 13%;
+    left: 13%;
+}
+
+.star-2 {
+    top: 30%;
+    right: 10%;
+    font-size: 13px;
+}
+
+.star-3 {
+    bottom: 16%;
+    left: 9%;
+    font-size: 15px;
+}
+
+.star-4 {
+    bottom: 22%;
+    right: 15%;
+}
+
+.star-5 {
+    top: 50%;
+    left: 3%;
+    font-size: 10px;
+}
+
+/* ==========================================
+   7. CSS CHRISTMAS TREE
+========================================== */
+
+.christmas-tree {
+    width: 300px;
+    height: 350px;
+
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 3;
+}
+
+.tree-halo {
+    position: absolute;
+
+    width: 250px;
+    height: 290px;
+
+    bottom: 20px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 202, 120, .23),
+        transparent 70%
+    );
+
+    filter: blur(10px);
+}
+
+/* Tree SVG sizing */
+
+.christmas-tree svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================
+   8. FLOATING MENTORSHIP CARD
+========================================== */
+
+.mentorship-card {
+    position: absolute;
+
+    left: 7%;
+    top: 25%;
+
+    width: 230px;
+    height: 215px;
+
+    padding: 13px;
+
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.38);
+
+    border-radius: 20px;
+
+    transform: rotate(-6deg);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.16);
+
+    z-index: 7;
+}
+
+.mentorship-inner {
+    height: 100%;
+    width: 100%;
+
+    border-radius: 13px;
+
+    background: #FFFDFD;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.mentorship-inner svg {
+    width: 90%;
+    height: 145px;
+}
+
+.mentorship-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--midnight);
+    margin-top: 3px;
+}
+
+/* Floating notification tile */
+
+.floating-tile {
+    position: absolute;
+    z-index: 9;
+
+    right: 23%;
+    top: 17%;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: rotate(10deg);
+
+    color: white;
+    font-size: 23px;
+}
+
+/* ==========================================
+   9. GIFT BOXES
+========================================== */
+
+.gift {
+    position: absolute;
+    z-index: 5;
+
+    width: 65px;
+    height: 55px;
+
+    background: #9B1B4B;
+    border: 1px solid rgba(255,255,255,.3);
+
+    box-shadow: 0 8px 16px rgba(0,0,0,.22);
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+
+    width: 73px;
+    height: 10px;
+
+    left: -5px;
+    top: -9px;
+
+    background: var(--gold);
+    border-radius: 3px;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+
+    width: 9px;
+    height: 55px;
+
+    left: 28px;
+    top: 0;
+
+    background: #E0A526;
+}
+
+.gift-1 {
+    left: 13%;
+    bottom: 12%;
+    transform: rotate(-15deg);
+}
+
+.gift-2 {
+    right: 17%;
+    bottom: 7%;
+    transform: rotate(13deg);
+
+    background: #C43D62;
+}
+
+.gift-3 {
+    left: 4%;
+    top: 18%;
+    width: 38px;
+    height: 34px;
+    transform: rotate(-10deg);
+}
+
+.gift-3::before {
+    width: 44px;
+    height: 7px;
+    left: -4px;
+    top: -6px;
+}
+
+.gift-3::after {
+    height: 34px;
+    left: 16px;
+    width: 6px;
+}
+
+/* ==========================================
+   10. BENEFIT CARD
+========================================== */
+
+.benefit-card {
+    position: absolute;
+
+    left: 29%;
+    bottom: 5%;
+
+    width: 205px;
+    padding: 15px 17px;
+
+    background: white;
+    color: var(--midnight);
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    transform: rotate(-3deg);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+
+    z-index: 10;
+}
+
+.benefit-card h3 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.benefit-card p {
+    color: #758194;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   11. SHOWCASE FOOTER
+========================================== */
+
+.showcase-footer {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+
+    padding: 19px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid rgba(255,255,255,.16);
+
+    color: rgba(255,255,255,.75);
+
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.footer-stars {
+    color: var(--gold);
+    font-size: 15px;
+}
+
+/* ==========================================
+   12. LOGIN SECTION
+========================================== */
+
+.login-section {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(255,255,255,.8),
+            transparent 35%
+        ),
+        var(--frost);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 65px 55px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* Login container */
+
+.login-container {
+    width: 100%;
+    max-width: 410px;
+
+    position: relative;
+    z-index: 4;
+}
+
+/* Login brand */
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-brand .brand {
+    color: var(--midnight);
+    font-size: 27px;
+}
+
+.login-brand .brand-subtitle {
+    color: #657285;
+}
+
+/* Login heading */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.login-heading h2 {
+    font-size: 22px;
+    font-weight: 750;
+    color: var(--midnight);
+
+}
+
+.login-heading p {
+    margin-top: 10px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #6E7B8C;
+}
+
+/* ==========================================
+   13. FORM ELEMENTS
+========================================== */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--midnight);
+}
+
+/* ==========================================
+   14. PHONE NUMBER FIELD
+========================================== */
+
+.phone-control {
+    width: 100%;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(255,255,255,.78);
+
+    border: 1.5px solid #C7D4E2;
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    transition: .25s;
+}
+
+.phone-control:focus-within {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px rgba(155,27,75,.07);
+}
+
+/* Country code */
+
+.country-code {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 15px 0 18px;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--midnight);
+}
+
+/* Indian flag drawn with CSS */
+
+.indian-flag {
+    width: 22px;
+    height: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.indian-flag span {
+    flex: 1;
+}
+
+.indian-flag span:nth-child(1) {
+    background: #FF9933;
+}
+
+.indian-flag span:nth-child(2) {
+    background: #FFFFFF;
+}
+
+.indian-flag span:nth-child(3) {
+    background: #138808;
+}
+
+.country-arrow {
+    font-size: 9px;
+    color: #7A8493;
+}
+
+/* Phone input */
+
+.phone-control input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 13px 0 0;
+
+    outline: none;
+    border: none;
+
+    background: transparent;
+
+    color: var(--midnight);
+    font-size: 13px;
+    letter-spacing: .5px;
+}
+
+.phone-control input::placeholder {
+    color: #A0A9B6;
+    letter-spacing: 0;
+}
+
+/* ==========================================
+   15. PHONE VALIDATION ERROR
+========================================== */
+
+.phone-error {
+    display: none;
+
+    margin: 8px 0 0 12px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--berry);
+}
+
+/* Error remains hidden until typing */
+
+.phone-group:has(#phone:not(:placeholder-shown):invalid) .phone-error {
+    display: block;
+}
+
+/* Invalid field styling */
+
+.phone-group:has(#phone:not(:placeholder-shown):invalid) .phone-control {
+    border-color: var(--berry);
+}
+
+/* Valid phone styling */
+
+.phone-group:has(#phone:valid) .phone-control {
+    border-color: #268C63;
+}
+
+/* ==========================================
+   16. PASSWORD FIELD
+========================================== */
+
+.password-control {
+    width: 100%;
+    height: 54px;
+
+    background: rgba(255,255,255,.85);
+
+    border: 1.5px solid #D0DAE5;
+    border-radius: 30px;
+
+    display: flex;
+    align-items: center;
+
+    transition: .25s;
+}
+
+.password-control:focus-within {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px rgba(155,27,75,.07);
+}
+
+.password-control input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 19px;
+
+    outline: none;
+    border: none;
+
+    border-radius: inherit;
+
+    background: transparent;
+
+    color: var(--midnight);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.password-control input::placeholder {
+    letter-spacing: 0;
+    color: #A0A9B6;
+}
+
+/* ==========================================
+   17. FORGOT PASSWORD
+========================================== */
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -10px;
+    margin-bottom: 27px;
+}
+
+.forgot-password {
+    color: var(--berry);
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.forgot-password:hover {
+    color: var(--berry-dark);
+    text-decoration: underline;
+}
+
+/* ==========================================
+   18. LOGIN BUTTON
+========================================== */
+
+.login-button {
+    display: block;
+
+    width: 100%;
+    height: 54px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #AEB9C8;
+    color: rgba(255,255,255,.95);
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    cursor: not-allowed;
+
+    transition: .3s;
+}
+
+/* Button becomes active when both fields are valid */
+
+body:has(#phone:valid):has(#password:valid) .login-button {
+    background: linear-gradient(
+        100deg,
+        var(--berry),
+        #B52458
+    );
+
+    color: white;
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px rgba(155,27,75,.19);
+}
+
+body:has(#phone:valid):has(#password:valid) .login-button:hover {
+    background: var(--berry-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(155,27,75,.25);
+}
+
+/* ==========================================
+   19. LOGIN FOOTER
+========================================== */
+
+.login-footer {
+    margin-top: 32px;
+    text-align: center;
+    color: #9B1B4B;
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+    font-weight: 500px;
+}
+
+.login-footer span {
+    color: var(--berry);
+    font-weight: 700;
+}
+
+/* ==========================================
+   20. FESTIVE LIGHT STRINGS
+========================================== */
+
+.lights-area {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    pointer-events: none;
+}
+
+/* Light string wire */
+
+.garland {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    height: 45px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+    padding: 0 10px;
+}
+
+/* First string */
+
+.garland-one {
+    top: 0;
+}
+
+/* Second string */
+
+.garland-two {
+    top: 30px;
+}
+
+/* Curved wires */
+
+.garland::before {
+    content: "";
+
+    position: absolute;
+    top: -15px;
+    left: -2%;
+
+    width: 104%;
+    height: 45px;
+
+    border-bottom: 1.5px solid rgba(11,29,58,.65);
+    border-radius: 0 0 50% 50%;
+
+    pointer-events: none;
+}
+
+/* Bulb base */
+
+.light {
+    width: 13px;
+    height: 18px;
+
+    position: relative;
+    z-index: 2;
+
+    border-radius: 45% 45% 50% 50%;
+
+    background: #AAB7C5;
+
+    border: 1px solid #718093;
+
+    box-shadow: none;
+
+    transition: .35s;
+}
+
+.light::before {
+    content: "";
+
+    position: absolute;
+    top: -5px;
+    left: 3px;
+
+    width: 5px;
+    height: 5px;
+
+    background: #526176;
+    border-radius: 2px;
+}
+
+/* First string: phone valid */
+
+body:has(#phone:valid) .garland-one .light {
+    background: #FFE3A0;
+
+    border-color: #D39B30;
+
+    box-shadow:
+        0 0 6px #F4D078,
+        0 0 13px rgba(224,165,38,.75),
+        0 0 22px rgba(224,165,38,.35);
+}
+
+/* Second string: password valid */
+
+body:has(#password:valid) .garland-two .light {
+    background: #F9C1D4;
+
+    border-color: #BD4B76;
+
+    box-shadow:
+        0 0 6px #F4A9C1,
+        0 0 13px rgba(155,27,75,.65),
+        0 0 22px rgba(155,27,75,.3);
+}
+
+/* ==========================================
+   21. SNOWFALL ANIMATION
+========================================== */
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 30;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+
+    width: 5px;
+    height: 5px;
+
+    background: rgba(255,255,255,.9);
+    border-radius: 50%;
+
+    box-shadow: 0 0 5px rgba(255,255,255,.8);
+
+    animation: snowfall linear infinite;
+}
+
+.snowflake:nth-child(1) {
+    left: 4%;
+    animation-duration: 12s;
+}
+
+.snowflake:nth-child(2) {
+    left: 12%;
+    animation-duration: 15s;
+    animation-delay: 2s;
+    width: 4px;
+    height: 4px;
+}
+
+.snowflake:nth-child(3) {
+    left: 21%;
+    animation-duration: 11s;
+    animation-delay: 4s;
+}
+
+.snowflake:nth-child(4) {
+    left: 31%;
+    animation-duration: 14s;
+    animation-delay: 1s;
+}
+
+.snowflake:nth-child(5) {
+    left: 42%;
+    animation-duration: 13s;
+    animation-delay: 5s;
+}
+
+.snowflake:nth-child(6) {
+    left: 53%;
+    animation-duration: 10s;
+    animation-delay: 3s;
+}
+
+.snowflake:nth-child(7) {
+    left: 64%;
+    animation-duration: 15s;
+}
+
+.snowflake:nth-child(8) {
+    left: 75%;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.snowflake:nth-child(9) {
+    left: 85%;
+    animation-duration: 14s;
+    animation-delay: 4s;
+}
+
+.snowflake:nth-child(10) {
+    left: 95%;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.snowflake:nth-child(11) {
+    left: 17%;
+    animation-duration: 16s;
+    animation-delay: 6s;
+    width: 3px;
+    height: 3px;
+}
+
+.snowflake:nth-child(12) {
+    left: 48%;
+    animation-duration: 13s;
+    animation-delay: 7s;
+    width: 4px;
+    height: 4px;
+}
+
+.snowflake:nth-child(13) {
+    left: 71%;
+    animation-duration: 17s;
+    animation-delay: 5s;
+}
+
+.snowflake:nth-child(14) {
+    left: 91%;
+    animation-duration: 13s;
+    animation-delay: 3s;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -15px, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .85;
+    }
+
+    50% {
+        transform: translate3d(25px, 50vh, 0);
+    }
+
+    100% {
+        transform: translate3d(-20px, 110vh, 0);
+        opacity: .15;
+    }
+}
+
+/* Pause snowfall while typing */
+
+body:has(input:focus) .snowflake {
+    animation-play-state: paused;
+}
+
+/* ==========================================
+   22. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .page-wrapper {
+        grid-template-columns: 48% 52%;
+    }
+
+    .christmas-section {
+        padding: 20px;
+    }
+
+    .christmas-card {
+        min-height: calc(100vh - 40px);
+    }
+
+    .christmas-header {
+        padding: 30px 25px 10px;
+    }
+
+    .showcase-content {
+        padding: 20px 15px;
+    }
+
+    .showcase-heading h1 {
+        font-size: 37px;
+    }
+
+    .mentorship-card {
+        width: 190px;
+        height: 185px;
+        left: 3%;
+    }
+
+    .christmas-tree {
+        width: 230px;
+        height: 310px;
+        right: -5%;
+    }
+
+    .benefit-card {
+        width: 175px;
+        left: 25%;
+    }
+
+    .login-section {
+        padding: 55px 35px;
+    }
+
+}
+
+/* ==========================================
+   23. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        background: var(--frost);
+    }
+
+    .page-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Christmas hero */
+
+    .christmas-section {
+        min-height: auto;
+        height: 390px;
+
+        padding: 12px 12px 0;
+
+        order: 1;
+    }
+
+    .christmas-card {
+        min-height: 378px;
+        height: 378px;
+
+        border-radius: 20px;
+    }
+
+    .christmas-header {
+        padding: 24px 22px 10px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .header-label {
+        font-size: 7px;
+        padding: 7px 10px;
+    }
+
+    .showcase-content {
+        padding: 30px 15px 0;
+    }
+
+    .showcase-heading {
+        width: 100%;
+        text-align: left;
+
+        padding-left: 10px;
+
+        z-index: 8;
+    }
+
+    .showcase-eyebrow {
+        font-size: 8px;
+        margin-bottom: 15px;
+    }
+
+    .showcase-heading h1 {
+        font-size: 36px;
+        line-height: 1.15;
+    }
+
+    .showcase-heading p {
+        font-size: 10px;
+        max-width: 190px;
+        line-height: 1.6;
+    }
+
+    /* Tree on right side */
+
+    .illustration-area {
+        position: absolute;
+
+        right: -28px;
+        bottom: -2px;
+
+        width: 220px;
+        height: 255px;
+
+        min-height: 0;
+    }
+
+    .christmas-tree {
+        width: 230px;
+        height: 270px;
+
+        right: -15px;
+        bottom: 0;
+    }
+
+    /* Hide desktop floating decorations */
+
+    .mentorship-card,
+    .floating-tile,
+    .benefit-card,
+    .gift,
+    .decor-star,
+    .showcase-footer {
+        display: none;
+    }
+
+    /* Lights move underneath the hero */
+
+    .lights-area {
+        position: relative;
+
+        order: 2;
+
+        flex-shrink: 0;
+
+        height: 78px;
+
+        top: auto;
+        left: auto;
+        right: auto;
+
+        margin-top: 0;
+    }
+
+    .garland {
+        left: 0;
+        right: 0;
+
+        padding: 0 4px;
+        height: 34px;
+    }
+
+    .garland-one {
+        top: 4px;
+    }
+
+    .garland-two {
+        top: 34px;
+    }
+
+    .garland::before {
+        top: -12px;
+        height: 35px;
+    }
+
+    .light {
+        width: 12px;
+        height: 16px;
+    }
+
+    /* Login section */
+
+    .login-section {
+        order: 3;
+
+        flex: 1;
+        min-height: 0;
+
+        padding: 20px 25px 45px;
+
+        align-items: flex-start;
+    }
+
+    .login-container {
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .login-brand {
+        display: none;
+    }
+
+    .login-heading {
+        margin-bottom: 32px;
+    }
+
+    .login-heading h2 {
+        font-size: 23px;
+    }
+
+    .login-heading p {
+        font-size: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        margin-bottom: 11px;
+    }
+
+    .phone-control,
+    .password-control {
+        height: 58px;
+        border-radius: 11px;
+    }
+
+    .country-code {
+        padding-left: 13px;
+        padding-right: 12px;
+    }
+
+    .phone-control input {
+        font-size: 14px;
+    }
+
+    .password-control input {
+        font-size: 16px;
+    }
+
+    .form-options {
+        margin-top: -8px;
+        margin-bottom: 28px;
+    }
+
+    .forgot-password {
+        font-size: 13px;
+    }
+
+    .login-button {
+        height: 58px;
+        border-radius: 12px;
+        font-size: 15px;
+    }
+
+    .login-footer {
+        margin-top: 28px;
+        font-size: 10px;
+    }
+
+}
+
+/* ==========================================
+   24. SMALL MOBILE - 375PX
+========================================== */
+
+@media (max-width: 390px) {
+
+    .christmas-section {
+        height: 355px;
+        padding: 10px 10px 0;
+    }
+
+    .christmas-card {
+        height: 345px;
+        min-height: 345px;
+        border-radius: 18px;
+    }
+
+    .christmas-header {
+        padding: 22px 17px 8px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+    }
+
+    .showcase-content {
+        padding-top: 29px;
+    }
+
+    .showcase-heading {
+        padding-left: 7px;
+    }
+
+    .showcase-heading h1 {
+        font-size: 33px;
+    }
+
+    .showcase-heading p {
+        font-size: 9px;
+        max-width: 175px;
+    }
+
+    .illustration-area {
+        width: 190px;
+        height: 225px;
+        right: -30px;
+    }
+
+    .christmas-tree {
+        width: 210px;
+        height: 240px;
+        right: -20px;
+    }
+
+    .lights-area {
+        height: 72px;
+    }
+
+    .garland-two {
+        top: 31px;
+    }
+
+    .light {
+        width: 11px;
+        height: 15px;
+    }
+
+    .login-section {
+        padding: 17px 23px 35px;
+    }
+
+    .login-heading h2 {
+        font-size: 21px;
+    }
+
+    .login-heading p {
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   25. ACCESSIBILITY
+========================================== */
+
+/* input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+} */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snowflake {
+        animation: none;
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+/* Remove yellow divider from phone number field */
+.country-code {
+    border-right: none !important;
+}
+
+.phone-control input {
+    border-left: none !important;
+}
+
+/* ==========================================
+   BROTOTYPE LOGO
+========================================== */
+
+.logo-main {
+    display: inline-flex;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    color: #303943;
+}
+
+.logo-main span {
+    display: inline-block;
+    padding: 2px 4px;
+    background: #687582;
+    color: #ffffff;
+}
+
+.logo-tagline {
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: #68717b;
+    text-align: center;
+}
+
+/* ==========================================
+   BROTOTYPE LOGO - LOGIN SECTION
+========================================== */
+
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.logo-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    padding-left: 2px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: #303943;
+}
+
+.logo-main span {
+    display: inline-block;
+    padding: 2px 5px;
+    background: #9B1B4B;
+    color: #ffffff;
+}
+
+.logo-tagline {
+    margin-top: 7px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: #68717b;
+}
+
+/* Keep logo responsive */
+
+@media (max-width: 650px) {
+    .brand-logo {
+        margin-bottom: 30px;
+    }
+
+    .logo-main {
+        font-size: 30px;
+    }
+
+    .logo-tagline {
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     SNOWFALL
+========================================== -->
+
+<div class="snowfall" aria-hidden="true">
+
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+
+</div>
+
+
+<div class="page-wrapper">
+
+    <!-- ======================================
+         LEFT CHRISTMAS SHOWCASE
+    ======================================= -->
+
+    <section class="christmas-section">
+
+        <div class="christmas-card">
+
+            <!-- HEADER -->
+
+            <header class="christmas-header">
+
+                <div class="brand">
+                    BRO<span class="brand-highlight">TOTYPE</span>
+
+                    <small class="brand-subtitle">
+                        BROTHER YOU NEVER HAD
+                    </small>
+                </div>
+
+                <div class="header-label">
+                    CHRISTMAS EDITION
+                </div>
+
+            </header>
+
+
+            <!-- SHOWCASE CONTENT -->
+
+            <div class="showcase-content">
+
+                <div class="showcase-heading">
+
+                    <span class="showcase-eyebrow">
+                        ✦ &nbsp; SEASON OF CELEBRATION &nbsp; ✦
+                    </span>
+
+                    <h1>
+                        Career-Focused<br>
+                        <span>Learning Benefits</span>
+                    </h1>
+
+                    <p>
+                        Make this Christmas a season of new beginnings.
+                    </p>
+
+                </div>
+
+
+                <!-- ILLUSTRATION AREA -->
+
+                <div class="illustration-area">
+
+                    <span class="decor-star star-1">✦</span>
+                    <span class="decor-star star-2">✧</span>
+                    <span class="decor-star star-3">✦</span>
+                    <span class="decor-star star-4">✧</span>
+                    <span class="decor-star star-5">✦</span>
+
+
+                    <!-- MENTORSHIP CARD -->
+
+                    <div class="mentorship-card">
+
+                        <div class="mentorship-inner">
+
+                            <!-- Inline SVG illustration -->
+
+                            <svg viewBox="0 0 210 145"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 role="img"
+                                 aria-label="Two students communicating">
+
+                                <!-- Background speech bubbles -->
+
+                                <path d="M28 23 Q28 10 42 10 H92 Q105 10 105 23 V58 Q105 70 92 70 H67 L48 84 V70 H42 Q28 70 28 58 Z"
+                                      fill="#F5DFAF"/>
+
+                                <path d="M110 25 Q110 12 123 12 H169 Q182 12 182 25 V62 Q182 75 169 75 H158 V89 L137 75 H123 Q110 75 110 62 Z"
+                                      fill="#D9C4F3"/>
+
+                                <!-- Left student hair -->
+
+                                <circle cx="73" cy="48" r="16" fill="#E8B38E"/>
+                                <path d="M57 45 Q58 24 75 29 Q88 30 89 45 L84 39 Q74 42 60 38 Z"
+                                      fill="#292536"/>
+
+                                <!-- Right student hair -->
+
+                                <circle cx="146" cy="48" r="16" fill="#E8B38E"/>
+                                <path d="M130 43 Q132 25 148 29 Q163 30 162 46 L155 36 Q142 42 132 39 Z"
+                                      fill="#4B3027"/>
+
+                                <!-- Left body -->
+
+                                <path d="M57 67 Q73 58 88 67 L95 105 H53 Z"
+                                      fill="#477FC1"/>
+
+                                <!-- Right body -->
+
+                                <path d="M130 67 Q146 58 162 67 L170 105 H126 Z"
+                                      fill="#D85B99"/>
+
+                                <!-- Left legs -->
+
+                                <path d="M59 102 L76 104 L72 127 H58 Z"
+                                      fill="#25354D"/>
+
+                                <path d="M78 103 L92 102 L91 125 H77 Z"
+                                      fill="#25354D"/>
+
+                                <!-- Right legs -->
+
+                                <path d="M131 102 L145 103 L142 126 H127 Z"
+                                      fill="#5966AE"/>
+
+                                <path d="M148 103 L164 103 L164 125 H149 Z"
+                                      fill="#5966AE"/>
+
+                                <!-- Shoes -->
+
+                                <path d="M55 126 H74 Q79 128 73 134 H55 Q48 131 55 126 Z"
+                                      fill="#333343"/>
+
+                                <path d="M76 126 H94 Q100 130 93 134 H76 Z"
+                                      fill="#333343"/>
+
+                                <path d="M124 126 H143 Q148 130 142 134 H123 Z"
+                                      fill="#333343"/>
+
+                                <path d="M147 126 H165 Q172 130 165 134 H148 Z"
+                                      fill="#333343"/>
+
+                                <!-- Arms -->
+
+                                <path d="M59 71 L42 84 L35 76"
+                                      stroke="#E8B38E"
+                                      stroke-width="7"
+                                      stroke-linecap="round"
+                                      fill="none"/>
+
+                                <path d="M161 72 L178 83 L183 76"
+                                      stroke="#E8B38E"
+                                      stroke-width="7"
+                                      stroke-linecap="round"
+                                      fill="none"/>
+
+                                <!-- Small conversation bubbles -->
+
+                                <circle cx="36" cy="21" r="4" fill="#E0A526"/>
+                                <circle cx="176" cy="17" r="4" fill="#E0A526"/>
+
+                            </svg>
+
+                            <div class="mentorship-title">
+                                1-on-1 Mentorship
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLOATING TILE -->
+
+                    <div class="floating-tile">
+                        ✦
+                    </div>
+
+
+                    <!-- CSS GIFT BOXES -->
+
+                    <div class="gift gift-1"></div>
+                    <div class="gift gift-2"></div>
+                    <div class="gift gift-3"></div>
+
+
+                    <!-- CHRISTMAS TREE -->
+
+                    <div class="christmas-tree">
+
+                        <div class="tree-halo"></div>
+
+                        <svg viewBox="0 0 300 350"
+                             xmlns="http://www.w3.org/2000/svg"
+                             role="img"
+                             aria-label="Decorated Christmas tree">
+
+                            <!-- Star -->
+
+                            <path d="M150 5 L157 22 L176 23 L161 35 L166 53 L150 42 L134 53 L139 35 L124 23 L143 22 Z"
+                                  fill="#F8D16E"
+                                  stroke="#FFF0BC"
+                                  stroke-width="2"/>
+
+                            <!-- Tree trunk -->
+
+                            <rect x="132" y="291" width="36" height="54"
+                                  rx="4" fill="#81513D"/>
+
+                            <!-- Tree layers -->
+
+                            <path d="M150 30 L88 137 H212 Z"
+                                  fill="#28543D"/>
+
+                            <path d="M150 75 L55 200 H245 Z"
+                                  fill="#1D4938"/>
+
+                            <path d="M150 120 L29 265 H271 Z"
+                                  fill="#17412F"/>
+
+                            <path d="M150 163 L8 318 H292 Z"
+                                  fill="#12372B"/>
+
+                            <!-- Layer highlights -->
+
+                            <path d="M150 40 L104 126 L150 105 L197 126 Z"
+                                  fill="#397251" opacity=".65"/>
+
+                            <path d="M150 91 L76 188 L150 165 L224 188 Z"
+                                  fill="#376C4B" opacity=".45"/>
+
+                            <!-- Golden garland -->
+
+                            <path d="M105 119 Q205 143 82 193 Q40 221 219 245 Q260 264 73 302"
+                                  stroke="#E0A526"
+                                  stroke-width="3"
+                                  stroke-linecap="round"
+                                  fill="none"/>
+
+                            <!-- Ornaments -->
+
+                            <circle cx="149" cy="81" r="8" fill="#D9A034"/>
+                            <circle cx="111" cy="151" r="9" fill="#B52D52"/>
+                            <circle cx="187" cy="158" r="10" fill="#F0C36C"/>
+                            <circle cx="75" cy="213" r="9" fill="#C34461"/>
+                            <circle cx="225" cy="219" r="11" fill="#D8A53E"/>
+                            <circle cx="143" cy="231" r="12" fill="#F5D99B"/>
+                            <circle cx="105" cy="278" r="10" fill="#B52D52"/>
+                            <circle cx="193" cy="282" r="11" fill="#D7A83D"/>
+                            <circle cx="154" cy="303" r="9" fill="#F1D58C"/>
+
+                            <!-- Ribbon decorations -->
+
+                            <path d="M105 115 Q85 91 95 84 Q111 79 112 110 Q125 81 138 89 Q143 102 112 120 Z"
+                                  fill="#C83C62"/>
+
+                            <path d="M195 187 Q173 162 184 156 Q198 153 202 182 Q213 159 225 166 Q230 180 201 193 Z"
+                                  fill="#C83C62"/>
+
+                            <!-- Lights -->
+
+                            <circle cx="145" cy="119" r="3" fill="#FFE69C"/>
+                            <circle cx="175" cy="136" r="3" fill="#FFE69C"/>
+                            <circle cx="102" cy="184" r="3" fill="#FFE69C"/>
+                            <circle cx="210" cy="201" r="3" fill="#FFE69C"/>
+                            <circle cx="143" cy="266" r="3" fill="#FFE69C"/>
+                            <circle cx="82" cy="257" r="3" fill="#FFE69C"/>
+                            <circle cx="226" cy="272" r="3" fill="#FFE69C"/>
+
+                            <!-- Snow highlights -->
+
+                            <path d="M94 135 Q105 124 118 127"
+                                  stroke="#A4C9A5"
+                                  stroke-width="3"
+                                  fill="none"
+                                  opacity=".7"/>
+
+                            <path d="M55 210 Q70 195 86 198"
+                                  stroke="#A4C9A5"
+                                  stroke-width="3"
+                                  fill="none"
+                                  opacity=".7"/>
+
+                            <path d="M210 243 Q228 227 241 235"
+                                  stroke="#A4C9A5"
+                                  stroke-width="3"
+                                  fill="none"
+                                  opacity=".7"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BENEFIT CARD -->
+
+                <div class="benefit-card">
+
+                    <h3>Tech & Practical Skills</h3>
+
+                    <p>
+                        Daily learning sessions to build
+                        effective communication and
+                        workplace skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="showcase-footer">
+
+                <span>CHRISTMAS 2026</span>
+
+                <span class="footer-stars">
+                    ✦ &nbsp; ✧ &nbsp; ✦
+                </span>
+
+                <span>GROW. LEARN. CELEBRATE.</span>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FESTIVE LIGHT STRINGS
+    ======================================= -->
+
+    <div class="lights-area" aria-hidden="true">
+
+        <!-- Phone number lights -->
+
+        <div class="garland garland-one">
+
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+
+        </div>
+
+
+        <!-- Password lights -->
+
+        <div class="garland garland-two">
+
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         RIGHT LOGIN SECTION
+    ======================================= -->
+
+    <main class="login-section">
+
+        <div class="login-container">
+
+
+            <!-- BROTOTYPE LOGO -->
+
+            <div class="brand-logo">
+                <div class="logo-main">
+                    <span>BRO</span>TOTYPE
+                </div>
+                <div class="logo-tagline">
+                    BROTHER YOU NEVER HAD
+                </div>
+            </div>
+
+
+            <!-- LOGIN HEADING -->
+
+            <div class="login-heading">
+
+                <h2>Welcome to Student Portal</h2>
+
+                <p>
+                    Access your student portal with your account details.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form action="#" method="post">
+
+                <!-- PHONE NUMBER -->
+
+                <div class="form-group phone-group">
+
+                    <label for="phone" class="form-label">
+                        Phone Number
+                    </label>
+
+                    <div class="phone-control">
+
+                        <div class="country-code">
+
+                            <div class="indian-flag">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            +91
+
+                            <span class="country-arrow">▼</span>
+
+                        </div>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Phone Number"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            minlength="10"
+                            maxlength="10"
+                            autocomplete="tel-national"
+                            title="Enter exactly 10 digits"
+                            required
+                        >
+
+                    </div>
+
+                    <p class="phone-error">
+                        ⚠ Santa can't find that number
+                    </p>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <div class="password-control">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            minlength="8"
+                            autocomplete="current-password"
+                            title="Password must contain at least 8 characters"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <div class="form-options">
+
+                    <a href="#forgot-password" class="forgot-password">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <div class="login-footer">
+
+                Made with <span>Love</span> for the Brototype community.
+
+                <br>
+
+                Wishing you a magical Christmas!
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
